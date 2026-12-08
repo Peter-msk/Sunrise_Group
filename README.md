@@ -1,12 +1,21 @@
-# Sunrise Group — 공식 홈페이지 R39
+# Sunrise Group — 공식 홈페이지 R40
 
 운영 Worker: `sunrise-group` · Production branch: `main`
 
 - 운영 주소: https://sunrise-group.ko-pg.workers.dev
-- 소스 기준 버전: R39 (R38 + 주소 정리)
-- Parent baseline: `e0e9f33` (R38 주소 동기화)
-- 원본 기준본: R25 immutable source parts + R27 overlay
-- 제품 소개 정책: PC 프로그램 및 QGIS 플러그인 소개 전용. 설치파일·직접 배포 링크를 홈페이지에서 제공하지 않는다.
+- 소스 기준 버전: R40 (R39 빌드에 현재 프로그램·운영 상태 반영)
+- Parent baseline: `e00a39e` (R39 URL 정리)
+- 원본 기준본: R25 immutable source parts + 검증된 R27~R39 overlay
+- 제품 소개 정책: PC 프로그램·QGIS 플러그인과 운영 중인 웹 서비스를 소개합니다. 웹 서비스는 공식 접속 링크를 제공하고, 설치파일·직접 배포 링크는 제공하지 않습니다.
+
+## R40 프로그램 현황 추가 (2026-12-08)
+
+- Sunrise EIA Data Hub를 **2026.12.08 공식 오픈** 상태로 표시하고, 제품 상세에 실제 운영 서비스 링크를 연결합니다: https://sunriseeiahub.com/
+- PC 프로그램 카탈로그를 **19개**, QGIS 플러그인을 **9개**로 표시합니다. 기존 Sunrise EIASS Mobile은 기존 분류 확인 그룹에서 개발 중 프로젝트로 옮겨 한 번만 노출합니다.
+- 개발 중 목록에는 EIASS Mobile v4.7.0, Sunrise Adobe Helper, Sunrise Shorts AI 2.0, Sunrise GIS Downloader MCP를 추가합니다. PC 프로그램 현황은 개발 중 5개·개발 중지 2개로 표시합니다.
+- Adobe Helper는 PSD·AI 내보내기·레이어별 편집 호환성 검증 단계이며, Photoshop·Illustrator를 자동 실행하지 않고 결과 파일만 생성합니다.
+- Shorts AI는 PC 빌드·영상 제작 자동화 개선 단계, GIS Downloader MCP는 로그인·검색·다운로드 자료원 연동 검증 단계로 안내합니다. 세 프로젝트 모두 공개 배포가 완료된 제품으로 표시하지 않습니다.
+- 세 프로젝트의 상세 안내 경로를 추가합니다. 카탈로그 합계는 PC 19개 + QGIS 9개, 총 28개입니다.
 
 ## R39 URL 정리 (2026-11-27)
 
@@ -102,18 +111,18 @@
 
 ```bash
 npm run build
-node scripts/qa-r34-source.cjs
+node scripts/qa-r39-url.cjs
 # 변경영향 브라우저 검사는 GitHub Actions에서 실행
 ```
 
 - `scripts/assemble-r31.cjs`는 R30까지 빌드한 뒤 상세 탐색만 보완합니다. R30→R29→R28→R27 순서로 기준본을 보존합니다. `scripts/assemble-r29.cjs`는 R28을 호출하고 R29 디자인만 추가합니다. 기존 `scripts/assemble-r28.cjs`는 R27 검증 빌드를 호출한 뒤 R28의 제품 설명·레이아웃·이미지 최적화를 적용한다.
 - `source/r28/products.json`은 제품 카드·상세 소개·기능·작업 흐름·검증 주의사항의 단일 콘텐츠 원장이다.
 - `public/assets/r28/`는 빌드 산출물이며 Git에 별도 저장하지 않는다. 파일명은 SHA-256 기반이다.
-- QA는 34개 라우트, PC 16개, QGIS 9개, 25개 상세 작업흐름, 이미지 자산 로딩·확대, PC/모바일 반응형 및 기존 내비게이션 계약을 확인한다.
+- 현재 기준 QA는 37개 라우트, PC 19개, QGIS 9개 카탈로그 카드, 기존 25개 상세 작업흐름, 이미지 자산 및 URL 정리 계약을 확인한다. R40의 신규 세 페이지는 공개 배포 전 상태와 개발 범위를 표시한다.
 - QGIS Runtime이 실제로 실행되지 않은 제품은 NOT RUN으로 표시한다. 정적/모의 테스트를 실제 QGIS 실행 PASS로 바꾸어 표현하지 않는다.
 
 ## 배포
 
-Cloudflare Workers Static Assets를 사용한다. `npm run deploy`는 `predeploy`에서 R38 최종 소스 빌드를 실행하여 생성된 `public/index.html`과 정적 이미지를 기존 Worker에 배포한다. GitHub에는 생성 HTML과 파생 이미지를 저장하지 않는다. Cloudflare 인증 및 운영 배포 권한이 필요하다.
+Cloudflare Workers Static Assets를 사용한다. `npm run deploy`는 `predeploy`에서 R40 최종 소스 빌드를 실행하여 생성된 `public/index.html`과 정적 이미지를 기존 Worker에 배포한다. GitHub에는 생성 HTML과 파생 이미지를 저장하지 않는다. Cloudflare 인증 및 운영 배포 권한이 필요하다.
 
 소스 변경은 CI 성공 후 GitHub main 병합, Cloudflare Workers Static Assets 배포, 운영 URL 확인 순으로 확정합니다. 다른 Sunrise 제품 저장소와 Worker는 변경하지 않습니다.
