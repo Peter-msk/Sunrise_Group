@@ -202,10 +202,10 @@ function updateEiaHubDetail() {
     next = replacePatternOne(next, notePattern,
       '<div class="r28-product-note">' + escapeHtml(data.hub.notice) + '</div>', 'EIA Data Hub release note');
 
-    const actionPattern = /<div\b(?=[^>]*\bclass="[^"]*project-actions[^"]*")[^>]*>[\s\S]*?<\/div>/;
-    next = replacePatternOne(next, actionPattern,
-      '<div class="project-actions"><a class="detail-help" href="' + escapeHtml(data.hub.serviceUrl) +
-      '" target="_blank" rel="noopener noreferrer">공식 서비스 열기 →</a></div>', 'EIA Data Hub official service link');
+    const helpLink = '<a class="detail-help" href="#/help">이용 안내 보기 →</a>';
+    const serviceLink = '<a class="detail-help" href="' + escapeHtml(data.hub.serviceUrl) +
+      '" target="_blank" rel="noopener noreferrer">공식 서비스 열기 →</a>';
+    next = replaceOne(next, helpLink, helpLink + serviceLink, 'EIA Data Hub official service link');
     check(next.includes('href="' + data.hub.serviceUrl + '"'), 'EIA Data Hub official service link missing');
     return next;
   });
