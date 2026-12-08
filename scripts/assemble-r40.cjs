@@ -182,7 +182,7 @@ function updateEiaHubDetail() {
     const leadPattern = /(<h1[^>]*>Sunrise EIA Data Hub<\/h1>\s*)<p(?:\s[^>]*)?>[\s\S]*?<\/p>/;
     next = replacePatternOne(next, leadPattern, match => match[1] + '<p>' + escapeHtml(data.hub.lead) + '</p>', 'EIA Data Hub hero lead');
 
-    const quickPattern = /<section class="section project-quick r19-specs" id="specifications">[\s\S]*?<\/section>/;
+    const quickPattern = /<section\b(?=[^>]*\bid="specifications")[^>]*>[\s\S]*?<\/section>/;
     next = replacePatternOne(next, quickPattern,
       '<section class="section project-quick r19-specs" id="specifications">' +
         '<div><span>이용 형태</span><strong>웹 서비스</strong></div>' +
@@ -190,7 +190,7 @@ function updateEiaHubDetail() {
         '<div><span>이용 안내</span><strong>공식 서비스 열기</strong></div>' +
       '</section>', 'EIA Data Hub service status');
 
-    const statusBox = /<div class="status-box">[\s\S]*?<\/div>/;
+    const statusBox = /<div\b(?=[^>]*\bclass="[^"]*\bstatus-box\b[^"]*")[^>]*>[\s\S]*?<\/div>/;
     next = replacePatternOne(next, statusBox,
       '<div class="status-box"><small>서비스 상태</small><strong>공식 오픈 · 2026.12.08</strong><small>이용 안내</small><strong>sunriseeiahub.com</strong></div>',
       'EIA Data Hub service status box');
@@ -198,11 +198,12 @@ function updateEiaHubDetail() {
     next = replaceOne(next, '버전과 개발 상태', '서비스 운영 정보', 'EIA Data Hub status heading');
     next = replaceOne(next, '배포와 개발 현황', '운영 현황', 'EIA Data Hub status section');
     next = next.replace(/개발 중/g, '운영 중');
-    const notePattern = /<div class="r28-product-note">[\s\S]*?<\/div>/;
+    const notePattern = /<div class="r28-product-note[^"]*">[\s\S]*?<\/div>/;
     next = replacePatternOne(next, notePattern,
       '<div class="r28-product-note">' + escapeHtml(data.hub.notice) + '</div>', 'EIA Data Hub release note');
 
-    next = replaceOne(next, '<div class="project-actions"></div>',
+    const actionPattern = /<div\b(?=[^>]*\bclass="[^"]*project-actions[^"]*")[^>]*>[\s\S]*?<\/div>/;
+    next = replacePatternOne(next, actionPattern,
       '<div class="project-actions"><a class="detail-help" href="' + escapeHtml(data.hub.serviceUrl) +
       '" target="_blank" rel="noopener noreferrer">공식 서비스 열기 →</a></div>', 'EIA Data Hub official service link');
     check(next.includes('href="' + data.hub.serviceUrl + '"'), 'EIA Data Hub official service link missing');
@@ -216,7 +217,7 @@ function updateMobileDetail() {
     const leadPattern = /(<h1[^>]*>Sunrise EIASS Mobile<\/h1>\s*)<p(?:\s[^>]*)?>[\s\S]*?<\/p>/;
     next = replacePatternOne(next, leadPattern, match => match[1] + '<p>' + escapeHtml(data.mobile.lead) + '</p>', 'EIASS Mobile hero lead');
 
-    const quickPattern = /<section class="section project-quick r19-specs" id="specifications">[\s\S]*?<\/section>/;
+    const quickPattern = /<section\b(?=[^>]*\bid="specifications")[^>]*>[\s\S]*?<\/section>/;
     next = replacePatternOne(next, quickPattern,
       '<section class="section project-quick r19-specs" id="specifications">' +
         '<div><span>이용 형태</span><strong>모바일 프로그램</strong></div>' +
@@ -227,11 +228,11 @@ function updateMobileDetail() {
     const featurePattern = /<ul class="feature-list">[\s\S]*?<\/ul>/;
     next = replacePatternOne(next, featurePattern, featureListHtml(data.mobile.features), 'EIASS Mobile feature list');
 
-    const notePattern = /<p class="distribution-note r05-note">[\s\S]*?<\/p>/;
+    const notePattern = /<p\b(?=[^>]*\bclass="[^"]*distribution-note[^"]*")[^>]*>[\s\S]*?<\/p>/;
     next = replacePatternOne(next, notePattern,
       '<p class="distribution-note r05-note">' + escapeHtml(data.mobile.notice) + '</p>', 'EIASS Mobile release note');
 
-    const statusBox = /<div class="status-box">[\s\S]*?<\/div>/;
+    const statusBox = /<div\b(?=[^>]*\bclass="[^"]*\bstatus-box\b[^"]*")[^>]*>[\s\S]*?<\/div>/;
     next = replacePatternOne(next, statusBox,
       '<div class="status-box"><small>배포 정보</small><strong>정식 공개 전</strong><small>개발 상태</small><strong>' +
       escapeHtml(data.mobile.currentStatus) + '</strong></div>', 'EIASS Mobile status box');
@@ -246,11 +247,10 @@ function updateMobileDetail() {
 function insertNewDetailPages() {
   const routes = data.projects.map(project => project.route);
   routes.forEach(route => check(!html.includes('<template data-route="' + route + '">'), 'route already exists ' + route));
-  const runtimeMarker = "const outlet=document.getElementById('page-outlet')";
-  const runtimeIndex = html.indexOf(runtimeMarker);
-  check(runtimeIndex >= 0, 'router runtime marker missing');
-  const scriptStart = html.lastIndexOf('<script', runtimeIndex);
-  check(scriptStart >= 0, 'router script start missing');
+  const runtimePattern = /<script src="\/assets\/r38\/portal-main-[a-f0-9]{64}\.js"><\/script>/;
+  const runtime = html.match(runtimePattern);
+  check(!!runtime, 'R38 router script tag missing');
+  const scriptStart = html.indexOf(runtime[0]);
   const pages = data.projects.map(detailTemplate).join('');
   html = html.slice(0, scriptStart) + pages + html.slice(scriptStart);
 }
