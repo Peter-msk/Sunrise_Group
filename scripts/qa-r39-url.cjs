@@ -24,7 +24,7 @@ for (const [input, expected] of cases) {
 }
 const html = fs.readFileSync(path.resolve(__dirname, '../public/index.html'),'utf8');
 assert.equal(html.split('id="sunrise-clean-url"').length,2);
-assert.equal((html.match(/<template data-route="/g)||[]).length,34);
+assert.equal((html.match(/<template data-route="/g)||[]).length,37);
 assert.equal((html.match(/class="r28-workflow" id="workflow"/g)||[]).length,25);
 assert.ok(html.includes('/assets/r38/'));
-console.log('R39 URL cleanup: 8/8 cases; source injection and R38 route/workflow contract PASS');
+console.log('R40 program pages + R39 URL cleanup: 8/8 cases; route/workflow contract PASS');
