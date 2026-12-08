@@ -11,13 +11,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: R38 lazy graphics build and syntax
+      - name: R40 program catalogue build and syntax
         run: |
           node --version
           node --check scripts/assemble-r38.cjs
           node --check scripts/assemble-r37.cjs
           node --check scripts/qa-r38-fallback.cjs
           node --check scripts/assemble-r39.cjs
+          node --check scripts/assemble-r40.cjs
           node --check source/r39/clean-url.js
           npm run build
           node scripts/qa-r39-url.cjs
@@ -41,7 +42,7 @@ jobs:
         if: startsWith(github.head_ref, 'closeout/') || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Sunrise_Group_WEB_R39
+          name: Sunrise_Group_WEB_R40
           path: ${{ runner.temp }}/sunrise-source/
           include-hidden-files: true
           if-no-files-found: error
