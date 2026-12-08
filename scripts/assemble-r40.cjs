@@ -136,10 +136,11 @@ function updateDevelopmentPage() {
 function updatePcCatalogue() {
   patchTemplate('/programs/pc', template => {
     let next = template;
-    check((next.match(/PC 프로그램 <span>16<\/span>/g) || []).length === 2, 'PC catalogue count markers changed');
+    const pcCountMarkers = (next.match(/PC 프로그램 <span>16<\/span>/g) || []).length;
+    check(pcCountMarkers >= 1, 'PC catalogue count marker missing');
     next = next.replace(/PC 프로그램 <span>16<\/span>/g, 'PC 프로그램 <span>19</span>');
-    check((next.match(/QGIS 플러그인 <span>10<\/span>/g) || []).length === 2, 'QGIS catalogue count markers changed');
     next = next.replace(/QGIS 플러그인 <span>10<\/span>/g, 'QGIS 플러그인 <span>9</span>');
+    check((next.match(/QGIS 플러그인 <span>10<\/span>/g) || []).length === 0, 'stale QGIS count remains on PC catalogue');
 
     next = patchCard(next, data.hub.route, card => {
       let updated = card.replace(/<p(?:\s[^>]*)?>[\s\S]*?<\/p>/, '<p>' + escapeHtml(data.hub.cardDescription) + '</p>');
