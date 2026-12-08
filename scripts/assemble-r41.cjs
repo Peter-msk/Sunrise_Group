@@ -158,7 +158,8 @@ check(html.split('</head>').length === 2, 'head boundary changed');
 html = html.replace('</head>', css + '</head>');
 
 check((html.match(/<template data-route=/g) || []).length === 37, 'route count changed');
-check((html.match(/<a class="catalog-line[^"]*" href="#\/projects\//g) || []).length === 19, 'PC catalogue count changed');
+const pcCatalogue = html.match(/<template data-route="\/programs\/pc">[\s\S]*?<\/template>/);
+check(!!pcCatalogue && (pcCatalogue[0].match(/<a class="catalog-line[^"]*" href="#\/projects\//g) || []).length === 19, 'PC catalogue count changed');
 for (const service of data.webServices) {
   check(html.includes('href="' + service.url + '"'), 'official service URL missing for ' + service.name);
 }
