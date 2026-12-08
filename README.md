@@ -1,12 +1,22 @@
-# Sunrise Group — 공식 홈페이지 R40
+# Sunrise Group — 공식 홈페이지 R41
 
 운영 Worker: `sunrise-group` · Production branch: `main`
 
 - 운영 주소: https://sunrise-group.ko-pg.workers.dev
-- 소스 기준 버전: R40 (R39 빌드에 현재 프로그램·운영 상태 반영)
+- 소스 기준 버전: R41 (R40 기준에 저장소 최신 버전 피드와 웹 서비스 운영 주소 반영)
 - Parent baseline: `e00a39e` (R39 URL 정리)
 - 원본 기준본: R25 immutable source parts + 검증된 R27~R39 overlay
 - 제품 소개 정책: PC 프로그램·QGIS 플러그인과 운영 중인 웹 서비스를 소개합니다. 웹 서비스는 공식 접속 링크를 제공하고, 설치파일·직접 배포 링크는 제공하지 않습니다.
+
+
+## R41 프로그램 버전 피드·웹 운영 주소 (2026-12-08)
+
+- `latest.json` 기준 버전을 확인해 Sunrise Capture **v4.2.2**, Sunrise PDF Editor **v4.6.3**, Sunrise Cleaner **v3.8.1**, Sunrise PDF PRO **v2.7.1**, Sunrise Finder **v2.1.2**, Sunrise EIASS **v4.7.0**, Sunrise File Manager **v1.8.2**, Sunrise Drawing Editor **v1.7.0**를 반영합니다.
+- Capture는 Windows 설치·실행·GUI 동적 검증 미완료, PDF PRO는 소스 개발 후보, Finder는 비공개 배포 전용·개발 중지, Drawing Editor는 Windows 실기 검증 대기로 표시해 피드의 배포 상태와 버전을 분리합니다.
+- PDF Editor (WEB)의 `latest.json`은 `app_id=sunrise_drawing_editor`로 연결되어 웹 제품 버전 근거로 사용하지 않습니다. 확인된 Cloudflare 운영 배포 버전 **Worker #47**을 상세 현황에 표시합니다.
+- PDF PRO (WEB)은 **DEV75 · 앱 0.41.0-dev1 · Worker #62**로 표시하고, [웹 서비스](https://sunrise-pdf-pro-web.ko-pg.workers.dev/local/)를 연결합니다.
+- EIA Data Hub는 **2026.12.08 공식 오픈 · Worker #323**으로 표시하고, [운영 서비스](https://sunriseeiahub.com/)를 연결합니다. PDF Editor (WEB)의 상세에도 [실제 운영 주소](https://sunrise-pdf-editor.ko-pg.workers.dev/)를 연결합니다.
+- 세 웹 서비스 주소는 각 제품 상세의 운영 버전·배포 주소 항목과 직접 열기 링크에서 확인할 수 있습니다. 웹 버전과 Windows 설치형 프로그램의 버전 표기를 분리합니다.
 
 ## R40 프로그램 현황 추가 (2026-12-08)
 
@@ -123,6 +133,6 @@ node scripts/qa-r39-url.cjs
 
 ## 배포
 
-Cloudflare Workers Static Assets를 사용한다. `npm run deploy`는 `predeploy`에서 R40 최종 소스 빌드를 실행하여 생성된 `public/index.html`과 정적 이미지를 기존 Worker에 배포한다. GitHub에는 생성 HTML과 파생 이미지를 저장하지 않는다. Cloudflare 인증 및 운영 배포 권한이 필요하다.
+Cloudflare Workers Static Assets를 사용한다. `npm run deploy`는 `predeploy`에서 R41 최종 소스 빌드를 실행하여 생성된 `public/index.html`과 정적 이미지를 기존 Worker에 배포한다. GitHub에는 생성 HTML과 파생 이미지를 저장하지 않는다. Cloudflare 인증 및 운영 배포 권한이 필요하다.
 
 소스 변경은 CI 성공 후 GitHub main 병합, Cloudflare Workers Static Assets 배포, 운영 URL 확인 순으로 확정합니다. 다른 Sunrise 제품 저장소와 Worker는 변경하지 않습니다.
