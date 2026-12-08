@@ -106,6 +106,15 @@ function detailTemplate(project) {
     '</main></template>';
 }
 
+function updateHomeCounts() {
+  patchTemplate('/', template => {
+    let next = template;
+    next = replaceOne(next, 'PC · WEB <b>16</b>', 'PC · WEB <b>19</b>', 'home PC/WEB count');
+    next = replaceOne(next, '소개 제품 <strong>16</strong>개', '소개 제품 <strong>19</strong>개', 'home PC product card count');
+    return next;
+  });
+}
+
 function updateQgisCatalogueTabCount() {
   patchTemplate('/programs/qgis', template => {
     check((template.match(/PC 프로그램 <span>16<\/span>/g) || []).length === 1, 'PC count marker on QGIS page changed');
@@ -256,6 +265,7 @@ function insertNewDetailPages() {
 }
 
 updatePcCatalogue();
+updateHomeCounts();
 updateQgisCatalogueTabCount();
 updateDevelopmentPage();
 updateEiaHubDetail();
