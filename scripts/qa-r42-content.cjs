@@ -7,11 +7,11 @@ const data = JSON.parse(fs.readFileSync('source/r42/program-updates.json', 'utf8
 assert.equal(data.version, 'R42');
 assert.equal(data.checkedOn, '2026-12-09');
 assert.equal((html.match(/<template data-route=/g) || []).length, 37);
-const pc = (html.match(/<template data-route="\\/programs\\/pc">[\\s\\S]*?<\\/template>/) || [])[0];
-const qgis = (html.match(/<template data-route="\\/programs\\/qgis">[\\s\\S]*?<\\/template>/) || [])[0];
+const pc = (html.match(/<template data-route="\/programs\/pc">[\s\S]*?<\/template>/) || [])[0];
+const qgis = (html.match(/<template data-route="\/programs\/qgis">[\s\S]*?<\/template>/) || [])[0];
 assert.ok(pc && qgis);
-assert.equal((pc.match(/<a class="catalog-line[^"]*" href="#\\/projects\\//g) || []).length, 19);
-assert.equal((qgis.match(/<a class="catalog-line[^"]*" href="#\\/projects\\//g) || []).length, 9);
+assert.equal((pc.match(/<a class="catalog-line[^"]*" href="#\/projects\//g) || []).length, 19);
+assert.equal((qgis.match(/<a class="catalog-line[^"]*" href="#\/projects\//g) || []).length, 9);
 
 for (const program of data.desktopPrograms) {
   const start = html.indexOf('<template data-route="' + program.route + '">');
@@ -20,7 +20,7 @@ for (const program of data.desktopPrograms) {
   assert.ok(start >= 0 && end > start, program.route + ' exists');
   assert.ok(page.includes(program.version), program.route + ' version');
   assert.ok(page.includes(program.language), program.route + ' development language');
-  assert.doesNotMatch(page, /GitHub|latest\\.json|Peter-msk/i, program.route + ' does not expose repository source');
+  assert.doesNotMatch(page, /GitHub|latest\.json|Peter-msk/i, program.route + ' does not expose repository source');
 }
 for (const project of data.developmentProjects) {
   const start = html.indexOf('<template data-route="' + project.route + '">');
