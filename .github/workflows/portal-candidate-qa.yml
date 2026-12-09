@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: R41 version feed and service link build
+      - name: R42 content consistency build
         run: |
           node --version
           node --check scripts/assemble-r38.cjs
@@ -20,14 +20,17 @@ jobs:
           node --check scripts/assemble-r39.cjs
           node --check scripts/assemble-r40.cjs
           node --check scripts/assemble-r41.cjs
+          node --check scripts/assemble-r42.cjs
+          node --check scripts/qa-r42-content.cjs
           node --check source/r39/clean-url.js
           npm run build
+          node scripts/qa-r42-content.cjs
           node scripts/qa-r39-url.cjs
       - name: Install isolated browser test dependency
         run: |
           npm install --prefix "$RUNNER_TEMP/sunrise-qa" --no-package-lock --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/sunrise-qa/node_modules/.bin/playwright" install --with-deps chromium
-      - name: R38 context-loss, fallback and responsive browser QA
+      - name: R38 responsive regression browser QA
         env:
           NODE_PATH: ${{ runner.temp }}/sunrise-qa/node_modules
         run: |
@@ -43,7 +46,7 @@ jobs:
         if: startsWith(github.head_ref, 'closeout/') || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Sunrise_Group_WEB_R41
+          name: Sunrise_Group_WEB_R42
           path: ${{ runner.temp }}/sunrise-source/
           include-hidden-files: true
           if-no-files-found: error
