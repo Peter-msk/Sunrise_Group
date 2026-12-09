@@ -1,13 +1,22 @@
-# Sunrise Group — 공식 홈페이지 R41
+# Sunrise Group — 공식 홈페이지 R42
 
 운영 Worker: `sunrise-group` · Production branch: `main`
 
 - 운영 주소: https://sunrise-group.ko-pg.workers.dev
-- 소스 기준 버전: R41 (R40 기준에 저장소 최신 버전 피드와 웹 서비스 운영 주소 반영)
+- 소스 기준 버전: R42 (프로그램 상태 정합성·개발 언어·최신 운영 Worker 반영)
 - Parent baseline: `e00a39e` (R39 URL 정리)
 - 원본 기준본: R25 immutable source parts + 검증된 R27~R39 overlay
 - 제품 소개 정책: PC 프로그램·QGIS 플러그인과 운영 중인 웹 서비스를 소개합니다. 웹 서비스는 공식 접속 링크를 제공하고, 설치파일·직접 배포 링크는 제공하지 않습니다.
 
+
+## R42 프로그램 정보 정합성·개발 언어 (2026-12-09)
+
+- 홈페이지 상세 현황을 최신 버전, 운영 상태, 개발 언어 중심으로 간결하게 정리했습니다. 제품 페이지에는 소스 저장소 주소를 표시하지 않습니다.
+- EIA Data Hub 운영 Worker를 #328로 갱신하고, 2026.12.08 공식 오픈 날짜와 현재 운영 배포 번호를 따로 표시합니다.
+- EIA Data Hub의 개발본 캡처와 운영 화면을 구분하는 설명을 추가했습니다. Sunrise Cleaner 화면은 v3.7.7, Drawing Editor 화면은 v1.1.0 기준임을 표시해 최신 제품 버전과 혼동하지 않도록 했습니다.
+- Sunrise Image의 미표기 버전과 Windows 배포 확인 필요 상태, EIA Manager의 최근 확인 기준본 v1.0.0 R14를 표시합니다. Finder의 비공개 배포 상태와 Drawing Editor의 Windows 실기 검증 대기를 상세 정보와 일치시켰습니다.
+- PC 프로그램·웹 서비스·QGIS 플러그인 상세에 확인 가능한 개발 언어를 추가했습니다. 미확인 항목은 언어를 추정하지 않습니다.
+- 검증 기준: 37개 경로, PC 프로그램 19개, QGIS 플러그인 9개. CI에서 콘텐츠 일관성과 반응형 브라우저 검사를 실행합니다.
 
 ## R41 프로그램 버전 피드·웹 운영 주소 (2026-12-08)
 
