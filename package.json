@@ -2,8 +2,8 @@
   "name": "sunrise-group",
   "private": true,
   "scripts": {
-    "build": "node scripts/assemble-r42.cjs",
-    "predeploy": "npm run build",
+    "build": "node scripts/assemble-r43.cjs",
+    "predeploy": "node scripts/assemble-r43.cjs --release",
     "deploy": "npx --yes cf@1.0.0-rc.1 deploy ./public --force"
   },
   "devDependencies": {

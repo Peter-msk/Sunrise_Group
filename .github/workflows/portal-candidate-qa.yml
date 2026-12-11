@@ -24,9 +24,11 @@ jobs:
           node --check scripts/assemble-r41.cjs
           node --check scripts/assemble-r42.cjs
           node --check scripts/qa-r42-content.cjs
+          node --check scripts/assemble-r43.cjs
+          node --check scripts/qa-r43-content.cjs
           node --check source/r39/clean-url.js
           npm run build
-          node scripts/qa-r42-content.cjs
+          node scripts/qa-r43-content.cjs
           node scripts/qa-r39-url.cjs
       - name: Install isolated browser test dependency
         run: |

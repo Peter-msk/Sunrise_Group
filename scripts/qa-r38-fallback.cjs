@@ -84,6 +84,15 @@ async function run() {
       await page.waitForFunction(() =>
         document.querySelector('#page-outlet figure[data-scene]')?.dataset.planetTexturesReady === 'true');
       await goto(page, '/programs/pc');
+      await goto(page, '/programs/mcp');
+      assert.equal(await page.locator('#page-outlet h1').innerText(),'MCP');
+      await page.locator('#page-outlet a[href="#/projects/eiass-mcp"]').click();
+      await waitForRoute(page,'/projects/eiass-mcp');
+      assert.equal(await page.locator('#page-outlet h1').innerText(),'Sunrise EIASS MCP');
+      assert.equal(await page.locator('#page-outlet img, #page-outlet canvas, #page-outlet iframe, #page-outlet figure').count(),0);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'MCP detail horizontal overflow');
+      await page.locator('#page-outlet a[href="#/programs/mcp"]').click();
+      await waitForRoute(page,'/programs/mcp');
       await goto(page, capture);
       await scene(page).scrollIntoViewIfNeeded();
       await page.locator('#page-outlet figure[data-renderer="webgl2-pbr"][data-frame-ready="true"]').waitFor();
