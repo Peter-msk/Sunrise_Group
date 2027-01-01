@@ -1,0 +1,5 @@
+River aerial photograph: Hillebrand Steve, U.S. Fish and Wildlife Service. Public domain; source: https://commons.wikimedia.org/wiki/File:Meandering_river_aerial_photography.jpg
+Image is a generic illustrative environmental photograph, not a Sunrise Group project or field survey.
+Product artwork: Sunrise Group official River Rise CI & product BI (user-approved R01).
+Actual product screenshots: Sunrise Group provided public R35 assets, captured 2026-11-21. SHA-256 verified against source manifest.
+OnMap Web and Report Automation MCP BI icons: R01 corporate icon system extensions, R44 website.
