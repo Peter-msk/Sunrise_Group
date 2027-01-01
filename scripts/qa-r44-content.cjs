@@ -10,7 +10,8 @@ for(const id of gone){assert(!by[id]);assert(!fs.existsSync(path.join(src,'asset
 for(const id of release){assert.equal(by[id].status,'정식 배포');assert.equal(by[id].stage,'운영·배포')}
 assert.equal(by['pdf-pro'].status,'최종 검증 중');assert.match(by['pdf-pro'].version,/v3\.0\.0 R153/);
 for(const id of ['finder','eia-manager'])assert.equal(by[id].stage,'개발 중지');
-for(const id of ['gis','aermod','eiass-mobile'])assert.equal(by[id].stage,'개발 보류');
+for(const id of ['gis','aermod','eiass-mobile']){assert.equal(by[id].stage,'개발 보류');assert.match(by[id].description,/개발 보류|개발은 보류/);assert(!/개발 중지|개발은 중지|작업을 진행 중/.test([by[id].description,by[id].lead,by[id].summary,...by[id].features,...by[id].workflow,by[id].notice].join(' ')),id+' incorrect status wording')}
+assert(!/최종 공개 버전/.test(JSON.stringify(by.finder)));
 assert.equal(by['onmap-web'].url,'https://sunrise-onmap.ko-pg.workers.dev/');
 assert.equal(by['report-automation-mcp'].group,'mcp');assert.match(by['report-automation-mcp'].notice,/MCP 서버 등록·연동은 별도 확인/);
 assert.equal(p.filter(x=>x.url).length,4);
