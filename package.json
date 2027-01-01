@@ -2,10 +2,11 @@
   "name": "sunrise-group",
   "private": true,
   "scripts": {
-    "build": "node scripts/assemble-r45.cjs",
-    "predeploy": "node scripts/assemble-r45.cjs --release",
+    "build": "node scripts/assemble-r46.cjs",
+    "predeploy": "node scripts/assemble-r46.cjs --release",
     "deploy": "npx --yes cf@1.0.0-rc.1 deploy ./public --force",
-    "test": "node scripts/qa-r45-content.cjs"
+    "test": "node scripts/qa-r46-content.cjs",
+    "test:mobile": "node scripts/qa-r46-mobile.cjs"
   },
   "devDependencies": {
     "cf": "1.0.0-rc.1"

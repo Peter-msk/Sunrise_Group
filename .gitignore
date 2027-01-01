@@ -21,3 +21,5 @@ node_modules/
 
 /public/theme.js
 /public/dark.css
+
+/public/mobile.css

@@ -13,37 +13,71 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: R45 content consistency build
+      - name: R46 content consistency build
         run: |
           node --version
-          node --check scripts/assemble-r45.cjs
-          node --check source/r45/app.js
+          node --check scripts/assemble-r46.cjs
+          node --check source/r46/app.js
           node --check source/r39/clean-url.js
           node --check source/r45/theme.js
           npm run build
           npm test
-          test -z "$(git ls-files 'public/*.html' 'public/assets/*' 'public/app.js' 'public/style.css' 'public/catalog.js' 'public/clean-url.js' 'public/theme.js' 'public/dark.css')"
+          test -z "$(git ls-files 'public/*.html' 'public/assets/*' 'public/app.js' 'public/style.css' 'public/catalog.js' 'public/clean-url.js' 'public/theme.js' 'public/dark.css' 'public/mobile.css')"
       - name: Install isolated browser test dependency
         run: |
           npm install --prefix "$RUNNER_TEMP/sunrise-qa" --no-package-lock --no-audit --no-fund playwright@1.51.1
-          "$RUNNER_TEMP/sunrise-qa/node_modules/.bin/playwright" install --with-deps chromium
-      - name: R45 responsive regression browser QA
+          "$RUNNER_TEMP/sunrise-qa/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: R46 baseline production mobile audit
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'release/r46-')
+        env:
+          NODE_PATH: ${{ runner.temp }}/sunrise-qa/node_modules
+          QA_TARGET: https://sunrise-group.ko-pg.workers.dev
+          QA_RELEASE: R45
+          QA_AUDIT_ONLY: "1"
+          QA_ENGINES: chromium
+          QA_PROFILES: "320,390"
+          QA_DIR: ${{ runner.temp }}/sunrise-evidence/baseline-R45
+        run: node scripts/qa-r46-mobile.cjs
+      - name: R46 responsive regression browser QA
         env:
           NODE_PATH: ${{ runner.temp }}/sunrise-qa/node_modules
         run: |
           node scripts/qa-r45-browser.cjs
+      - name: R46 full candidate mobile audit
+        env:
+          NODE_PATH: ${{ runner.temp }}/sunrise-qa/node_modules
+          QA_DIR: ${{ runner.temp }}/sunrise-evidence/candidate-R46
+        run: node scripts/qa-r46-mobile.cjs
+      - name: R46 live production mobile audit
+        if: github.event_name != 'pull_request'
+        env:
+          NODE_PATH: ${{ runner.temp }}/sunrise-qa/node_modules
+          QA_TARGET: https://sunrise-group.ko-pg.workers.dev
+          QA_RELEASE: R46
+          QA_DIR: ${{ runner.temp }}/sunrise-evidence/production-R46
+        run: node scripts/qa-r46-mobile.cjs
+      - name: Upload mobile verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Sunrise_Group_R46_Mobile_QA
+          path: ${{ runner.temp }}/sunrise-evidence/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Archive tracked source checkpoint
-        if: startsWith(github.head_ref, 'closeout/') || github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         run: |
           mkdir -p "$RUNNER_TEMP/sunrise-source"
           git archive --format=tar HEAD | tar -xf - -C "$RUNNER_TEMP/sunrise-source"
           git rev-parse HEAD > "$RUNNER_TEMP/sunrise-source/CHECKPOINT_COMMIT.txt"
           git rev-parse HEAD^{tree} >> "$RUNNER_TEMP/sunrise-source/CHECKPOINT_COMMIT.txt"
+          cp -r public "$RUNNER_TEMP/sunrise-source/public-built"
+          cp -r "$RUNNER_TEMP/sunrise-evidence/production-R46/summary.json" "$RUNNER_TEMP/sunrise-source/PRODUCTION_QA.json"
       - name: Upload source checkpoint
-        if: startsWith(github.head_ref, 'closeout/') || github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Sunrise_Group_WEB_R45
+          name: Sunrise_Group_WEB_R46
           path: ${{ runner.temp }}/sunrise-source/
           include-hidden-files: true
           if-no-files-found: error
