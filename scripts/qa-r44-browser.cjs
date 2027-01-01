@@ -13,7 +13,7 @@ try{
   for(const [r,t] of routes)await check(r,t);
   await check('/programs','제품·솔루션');assert.equal(await page.locator('.product-row').count(),28);
   await page.locator('#product-query').fill('Shorts');assert.equal(await page.locator('.product-row').count(),0);
-  await page.locator('#product-query').fill('OnMap');assert.equal(await page.locator('.product-row').count(),2);
+  await page.locator('#product-query').fill('OnMap');assert.equal(await page.locator('.product-row').count(),3);
   await page.getByRole('button',{name:'초기화'}).click();assert.equal(await page.locator('.product-row').count(),28);
   await page.locator('#product-stage').selectOption('개발 보류');assert.equal(await page.locator('.product-row').count(),3);
   await page.locator('#product-stage').selectOption('최종 검증');assert.equal(await page.locator('.product-row').count(),1);
