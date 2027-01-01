@@ -65,3 +65,11 @@
  .search-panel{max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain}
 }
 .product-row .more{min-height:44px}
+/* Wider landscape/compact tablets retain all product tabs and a full-size MCP target. */
+@media(min-width:761px) and (max-width:900px){
+ .feature-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;border-bottom:0;align-items:stretch}
+ .feature-tabs button,.feature-tabs button:first-child{white-space:normal;line-height:1.35;min-height:48px;padding:10px 8px;border:1px solid var(--line);border-bottom:3px solid var(--line);text-align:center}
+ .feature-tabs button[aria-selected="true"]{background:var(--paper);border-color:var(--green);border-bottom-color:var(--green);font-weight:750}
+ .feature-tabs button:focus-visible{outline-offset:-3px;z-index:1}
+ .subnav a{min-width:44px;padding-left:6px;padding-right:6px;text-align:center}
+}
