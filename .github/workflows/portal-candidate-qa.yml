@@ -10,35 +10,27 @@ permissions:
 jobs:
   candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: R42 content consistency build
+      - name: R44 content consistency build
         run: |
           node --version
-          node --check scripts/assemble-r38.cjs
-          node --check scripts/assemble-r37.cjs
-          node --check scripts/qa-r38-fallback.cjs
-          node --check scripts/assemble-r39.cjs
-          node --check scripts/assemble-r40.cjs
-          node --check scripts/assemble-r41.cjs
-          node --check scripts/assemble-r42.cjs
-          node --check scripts/qa-r42-content.cjs
-          node --check scripts/assemble-r43.cjs
-          node --check scripts/qa-r43-content.cjs
+          node --check scripts/assemble-r44.cjs
+          node --check source/r44/app.js
           node --check source/r39/clean-url.js
           npm run build
-          node scripts/qa-r43-content.cjs
-          node scripts/qa-r39-url.cjs
+          npm test
+          test -z "$(git ls-files 'public/*.html' 'public/assets/*' 'public/app.js' 'public/style.css' 'public/catalog.js' 'public/clean-url.js')"
       - name: Install isolated browser test dependency
         run: |
           npm install --prefix "$RUNNER_TEMP/sunrise-qa" --no-package-lock --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/sunrise-qa/node_modules/.bin/playwright" install --with-deps chromium
-      - name: R38 responsive regression browser QA
+      - name: R44 responsive regression browser QA
         env:
           NODE_PATH: ${{ runner.temp }}/sunrise-qa/node_modules
         run: |
-          node scripts/qa-r38-fallback.cjs
+          node scripts/qa-r44-browser.cjs
       - name: Archive tracked source checkpoint
         if: startsWith(github.head_ref, 'closeout/') || github.event_name == 'workflow_dispatch'
         run: |
@@ -50,8 +42,9 @@ jobs:
         if: startsWith(github.head_ref, 'closeout/') || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Sunrise_Group_WEB_R42
+          name: Sunrise_Group_WEB_R44
           path: ${{ runner.temp }}/sunrise-source/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+
